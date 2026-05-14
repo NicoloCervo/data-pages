@@ -1,0 +1,970 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>European Ancestry Ranking — Americas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0d0b;
+    --bg-2: #161412;
+    --ink: #ece6dc;
+    --ink-dim: #9a9388;
+    --rule: #2a2622;
+    --rule-strong: #3a342d;
+    --accent: #d4a14a;
+
+```
+/* % range palette */
+--p1: #1d3a8a;  /* 70+ */
+--p2: #2563a8;  /* 55-70 */
+--p3: #2f8a7c;  /* 40-55 */
+--p4: #c98a2b;  /* 25-40 */
+--p5: #c45a2c;  /* 15-25 */
+--p6: #a83232;  /* <15 */
+--p0: #555048;  /* missing */
+
+/* reliability palette */
+--r-high: #3a7a45;
+--r-medhi: #6a8e3e;
+--r-med:  #b58b2b;
+--r-lowmed: #c46f2b;
+--r-low: #a13c3c;
+--r-none: #4a4540;
+```
+
+}
+
+- { box-sizing: border-box; }
+  html, body { background: var(–bg); color: var(–ink); margin: 0; }
+  body {
+  font-family: ‘Inter Tight’, system-ui, sans-serif;
+  line-height: 1.5;
+  padding: clamp(20px, 4vw, 56px);
+  background:
+  radial-gradient(900px 600px at 90% -10%, rgba(212,161,74,0.08), transparent 60%),
+  radial-gradient(700px 500px at -10% 110%, rgba(45,140,180,0.06), transparent 60%),
+  var(–bg);
+  }
+
+header {
+border-bottom: 1px solid var(–rule);
+padding-bottom: 28px;
+margin-bottom: 28px;
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+gap: 24px;
+flex-wrap: wrap;
+}
+.title {
+font-family: ‘Fraunces’, serif;
+font-weight: 800;
+font-size: clamp(28px, 4.4vw, 54px);
+line-height: 0.98;
+letter-spacing: -0.02em;
+margin: 0;
+max-width: 18ch;
+}
+.title em { font-style: italic; color: var(–accent); font-weight: 400; }
+.sub {
+color: var(–ink-dim);
+font-size: 13px;
+max-width: 44ch;
+text-align: right;
+font-family: ‘JetBrains Mono’, monospace;
+}
+
+/* legend */
+.legend {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 24px;
+padding: 18px 20px;
+border: 1px solid var(–rule);
+border-radius: 4px;
+margin-bottom: 32px;
+background: var(–bg-2);
+}
+.legend h4 {
+margin: 0 0 10px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(–ink-dim);
+font-weight: 600;
+}
+.legend-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 4px 9px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+font-weight: 600;
+color: #fff;
+border-radius: 2px;
+white-space: nowrap;
+}
+.chip.outline {
+background: transparent;
+border: 1px solid currentColor;
+color: var(–ink);
+}
+@media (max-width: 640px) {
+.legend { grid-template-columns: 1fr; }
+header { flex-direction: column; align-items: flex-start; }
+.sub { text-align: left; }
+}
+
+/* section heading */
+.region-band {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–accent);
+padding: 32px 0 12px;
+border-top: 1px solid var(–rule-strong);
+margin-top: 24px;
+}
+.region-band:first-of-type { border-top: none; padding-top: 0; }
+
+/* table */
+table {
+width: 100%;
+border-collapse: collapse;
+font-family: ‘Inter Tight’, sans-serif;
+}
+thead th {
+text-align: left;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–ink-dim);
+font-weight: 600;
+padding: 10px 12px;
+border-bottom: 1px solid var(–rule-strong);
+white-space: nowrap;
+}
+tbody td {
+padding: 12px;
+border-bottom: 1px solid var(–rule);
+vertical-align: top;
+font-size: 14px;
+}
+tbody tr:hover td { background: rgba(255,255,255,0.02); }
+
+.rank {
+font-family: ‘JetBrains Mono’, monospace;
+color: var(–ink-dim);
+font-size: 12px;
+width: 32px;
+}
+.country {
+font-family: ‘Fraunces’, serif;
+font-weight: 600;
+font-size: 16px;
+letter-spacing: -0.005em;
+white-space: nowrap;
+}
+.pct {
+font-family: ‘JetBrains Mono’, monospace;
+font-weight: 600;
+}
+.notes {
+color: var(–ink-dim);
+font-size: 12.5px;
+line-height: 1.45;
+max-width: 60ch;
+}
+
+/* swatch cell */
+.swatch {
+display: inline-block;
+padding: 5px 10px;
+border-radius: 2px;
+color: #fff;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 12px;
+font-weight: 600;
+min-width: 78px;
+text-align: center;
+}
+.s-p1 { background: var(–p1); }
+.s-p2 { background: var(–p2); }
+.s-p3 { background: var(–p3); }
+.s-p4 { background: var(–p4); }
+.s-p5 { background: var(–p5); }
+.s-p6 { background: var(–p6); }
+.s-p0 { background: var(–p0); color: #ddd; }
+
+.rel {
+display: inline-block;
+padding: 3px 8px;
+border-radius: 2px;
+color: #fff;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+white-space: nowrap;
+}
+.r-high   { background: var(–r-high); }
+.r-medhi  { background: var(–r-medhi); }
+.r-med    { background: var(–r-med); }
+.r-lowmed { background: var(–r-lowmed); }
+.r-low    { background: var(–r-low); }
+.r-none   { background: var(–r-none); }
+
+.missing td {
+background: rgba(255,255,255,0.015);
+}
+.missing .country { color: var(–ink-dim); font-style: italic; }
+
+/* caveats */
+.caveats {
+margin-top: 48px;
+padding: 24px;
+border: 1px solid var(–rule);
+border-radius: 4px;
+background: var(–bg-2);
+}
+.caveats h3 {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(–ink-dim);
+font-weight: 600;
+margin: 0 0 12px;
+}
+.caveats ul {
+margin: 0; padding-left: 18px;
+color: var(–ink-dim); font-size: 13px;
+}
+.caveats li { margin-bottom: 6px; }
+
+/* mobile horizontal scroll for table */
+.table-wrap {
+overflow-x: auto;
+margin: 0 -8px;
+padding: 0 8px;
+}
+
+footer {
+margin-top: 40px;
+color: var(–ink-dim);
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+}
+
+/* references */
+.refs {
+margin-top: 48px;
+padding-top: 32px;
+border-top: 1px solid var(–rule-strong);
+}
+.refs h2 {
+font-family: ‘Fraunces’, serif;
+font-weight: 600;
+font-size: 28px;
+letter-spacing: -0.01em;
+margin: 0 0 6px;
+}
+.refs h2 em { font-style: italic; color: var(–accent); font-weight: 400; }
+.refs .refs-sub {
+color: var(–ink-dim);
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+letter-spacing: 0.06em;
+margin-bottom: 24px;
+}
+.refs ol {
+list-style: none;
+counter-reset: ref;
+padding: 0;
+margin: 0;
+column-count: 2;
+column-gap: 32px;
+}
+@media (max-width: 900px) { .refs ol { column-count: 1; } }
+.refs li {
+counter-increment: ref;
+position: relative;
+padding: 12px 0 12px 38px;
+border-bottom: 1px solid var(–rule);
+font-size: 12.5px;
+line-height: 1.5;
+color: var(–ink-dim);
+break-inside: avoid;
+}
+.refs li::before {
+content: counter(ref, decimal-leading-zero);
+position: absolute;
+left: 0;
+top: 12px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+color: var(–accent);
+font-weight: 600;
+letter-spacing: 0.06em;
+}
+.refs .authors {
+color: var(–ink);
+font-weight: 500;
+}
+.refs .reftitle {
+color: var(–ink);
+font-family: ‘Fraunces’, serif;
+font-size: 13.5px;
+font-weight: 500;
+display: block;
+margin: 2px 0 4px;
+line-height: 1.35;
+}
+.refs .venue { font-style: italic; }
+.refs a {
+color: var(–accent);
+text-decoration: none;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+border-bottom: 1px solid transparent;
+transition: border-color 0.2s;
+word-break: break-all;
+}
+.refs a:hover { border-bottom-color: var(–accent); }
+.refs .tag {
+display: inline-block;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 9px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–ink-dim);
+border: 1px solid var(–rule-strong);
+padding: 1px 6px;
+margin-right: 6px;
+border-radius: 2px;
+vertical-align: 1px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1 class="title">European Ancestry<br><em>across the Americas</em></h1>
+  <div class="sub">
+    Autosomal genetic-admixture estimates for Latin America &amp; Caribbean.<br>
+    Census/demographic for US &amp; Canada (different methodology — not directly comparable).<br>
+    Ranges reflect multiple peer-reviewed studies + regional variance.
+  </div>
+</header>
+
+<div class="legend">
+  <div>
+    <h4>European % (admixture or population share)</h4>
+    <div class="legend-row">
+      <span class="chip" style="background:var(--p1)">70%+</span>
+      <span class="chip" style="background:var(--p2)">55–70%</span>
+      <span class="chip" style="background:var(--p3)">40–55%</span>
+      <span class="chip" style="background:var(--p4)">25–40%</span>
+      <span class="chip" style="background:var(--p5)">15–25%</span>
+      <span class="chip" style="background:var(--p6)">&lt;15%</span>
+      <span class="chip" style="background:var(--p0)">No data</span>
+    </div>
+  </div>
+  <div>
+    <h4>Reliability of estimate</h4>
+    <div class="legend-row">
+      <span class="chip" style="background:var(--r-high)">High</span>
+      <span class="chip" style="background:var(--r-medhi)">Med-High</span>
+      <span class="chip" style="background:var(--r-med)">Medium</span>
+      <span class="chip" style="background:var(--r-lowmed)">Low-Med</span>
+      <span class="chip" style="background:var(--r-low)">Low</span>
+      <span class="chip" style="background:var(--r-none)">None</span>
+    </div>
+  </div>
+</div>
+
+<!-- NORTH AMERICA -->
+
+<div class="region-band">North America · demographic / census basis</div>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="rank">#</th>
+      <th>Country</th>
+      <th>European %</th>
+      <th>Reliability</th>
+      <th>Source / Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="rank">N1</td>
+      <td class="country">Canada</td>
+      <td><span class="swatch s-p1">~70–72%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">Statistics Canada self-identified ethnic origin (European-descent population). Demographic, not admixture.</td>
+    </tr>
+    <tr>
+      <td class="rank">N2</td>
+      <td class="country">United States</td>
+      <td><span class="swatch s-p2">~58–60%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">Weighted whole-population. Non-Hispanic whites (~58%) avg ~98% European (23andMe n=148,789). African Americans 24% European; US Latinos 65% European.</td>
+    </tr>
+    <tr>
+      <td class="rank">N3</td>
+      <td class="country">Mexico</td>
+      <td><span class="swatch s-p3">~37–55%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">CANDELA n=1,622: 37%. INMEGEN n=300: 41.8%. Sonora 61.6%, Guerrero 28.5%. Strong N→S gradient.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- CENTRAL AMERICA -->
+
+<div class="region-band">Central America · autosomal admixture</div>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="rank">#</th>
+      <th>Country</th>
+      <th>European %</th>
+      <th>Reliability</th>
+      <th>Source / Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="rank">C1</td>
+      <td class="country">Costa Rica</td>
+      <td><span class="swatch s-p2">~60–67%</span></td>
+      <td><span class="rel r-med">Medium</span></td>
+      <td class="notes">Central Valley Mestizos (Geographic Patterns PLoS Gen, ~20% Native + ~10% African). Few large modern national studies.</td>
+    </tr>
+    <tr>
+      <td class="rank">C2</td>
+      <td class="country">Nicaragua</td>
+      <td><span class="swatch s-p2">~58%</span></td>
+      <td><span class="rel r-lowmed">Low-Med</span></td>
+      <td class="notes">2017 "Genomic Components in America's Demography": 58% European (43.6% Spanish), 28% Amerindian, 14% W. African. Single major study.</td>
+    </tr>
+    <tr>
+      <td class="rank">C3</td>
+      <td class="country">Panama</td>
+      <td><span class="swatch s-p3">~40–55%</span></td>
+      <td><span class="rel r-low">Low</span></td>
+      <td class="notes">Estimate. High Afro-Caribbean (Canal labor) + indigenous Ngäbe/Guna components. Few national-scale autosomal studies.</td>
+    </tr>
+    <tr>
+      <td class="rank">C4</td>
+      <td class="country">Honduras</td>
+      <td><span class="swatch s-p3">~40–45%</span></td>
+      <td><span class="rel r-low">Low</span></td>
+      <td class="notes">Estimate. Garifuna + Miskito + Afro-Caribbean skew distribution. Higher African ancestry than other Central American mestizos (Caribbean Genetic History study).</td>
+    </tr>
+    <tr>
+      <td class="rank">C5</td>
+      <td class="country">El Salvador</td>
+      <td><span class="swatch s-p4">~35–45%</span></td>
+      <td><span class="rel r-low">Low</span></td>
+      <td class="notes">Extrapolated from regional studies. Strong Native American (Pipil/Lenca) component.</td>
+    </tr>
+    <tr>
+      <td class="rank">C6</td>
+      <td class="country">Guatemala</td>
+      <td><span class="swatch s-p3">~41%</span></td>
+      <td><span class="rel r-med">Medium</span></td>
+      <td class="notes">PLoS Genetics "Geographic Patterns of Genome Admixture": 41% European, 55% Amerindian, 4% African (Ladinos). 41% self-identify Indigenous.</td>
+    </tr>
+    <tr>
+      <td class="rank">C7</td>
+      <td class="country">Belize</td>
+      <td><span class="swatch s-p4">~25–40%</span></td>
+      <td><span class="rel r-low">Low</span></td>
+      <td class="notes">23andMe Caribbean/Central America data: up to 40% W. African avg; large Maya + Creole + Garifuna mix. No dedicated national autosomal study.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- CARIBBEAN -->
+
+<div class="region-band">Caribbean · autosomal admixture</div>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="rank">#</th>
+      <th>Country</th>
+      <th>European %</th>
+      <th>Reliability</th>
+      <th>Source / Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="rank">K1</td>
+      <td class="country">Cuba</td>
+      <td><span class="swatch s-p1">~72%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">Marcheco-Teruel 2014 (n=1,019, 128 AIMs): 72% Eu / 20% Afr / 8% NA. Province range 51% (Santiago) → 84% (Mayabeque). Replicated 2018 genome-wide.</td>
+    </tr>
+    <tr>
+      <td class="rank">K2</td>
+      <td class="country">Puerto Rico</td>
+      <td><span class="swatch s-p2">~60–66%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">UnB: 60.3% Eu / 26.4% Afr / 13.2% NA. Replicated by 1000 Genomes PUR samples.</td>
+    </tr>
+    <tr>
+      <td class="rank">K3</td>
+      <td class="country">Dominican Republic</td>
+      <td><span class="swatch s-p3">~49–55%</span></td>
+      <td><span class="rel r-med">Medium</span></td>
+      <td class="notes">Moreno-Estrada 2013 Caribbean study: ~49–52% Eu, ~40% Afr, ~5–10% NA.</td>
+    </tr>
+    <tr>
+      <td class="rank">K4</td>
+      <td class="country">Bahamas</td>
+      <td><span class="swatch s-p5">~15–25%</span></td>
+      <td><span class="rel r-low">Low</span></td>
+      <td class="notes">Estimate based on Afro-Bahamian majority (~85%). Limited dedicated genomic studies.</td>
+    </tr>
+    <tr>
+      <td class="rank">K5</td>
+      <td class="country">Trinidad &amp; Tobago</td>
+      <td><span class="swatch s-p5">~10–20%</span></td>
+      <td><span class="rel r-low">Low</span></td>
+      <td class="notes">Heterogeneous: ~35% Afro, ~35% Indo-Trinidadian (South Asian), small European. Most non-European DNA from S. Asia, not Europe.</td>
+    </tr>
+    <tr>
+      <td class="rank">K6</td>
+      <td class="country">Jamaica</td>
+      <td><span class="swatch s-p6">~5–12%</span></td>
+      <td><span class="rel r-med">Medium</span></td>
+      <td class="notes">Deason 2012: ~80%+ African, small European, minimal indigenous. Sex-biased (European male).</td>
+    </tr>
+    <tr>
+      <td class="rank">K7</td>
+      <td class="country">Barbados</td>
+      <td><span class="swatch s-p6">~5–10%</span></td>
+      <td><span class="rel r-lowmed">Low-Med</span></td>
+      <td class="notes">Two-way admixture only (Eu + sub-Saharan African). African-dominant.</td>
+    </tr>
+    <tr>
+      <td class="rank">K8</td>
+      <td class="country">Haiti</td>
+      <td><span class="swatch s-p6">~5–16%</span></td>
+      <td><span class="rel r-medhi">Med-High</span></td>
+      <td class="notes">Sub-Saharan African dominant. Haitian Revolution expelled/killed most European males → low post-colonial gene flow. French + minor Spanish.</td>
+    </tr>
+    <tr class="missing">
+      <td class="rank">K9</td>
+      <td class="country">Antigua &amp; Barbuda</td>
+      <td><span class="swatch s-p0">N/A</span></td>
+      <td><span class="rel r-none">None</span></td>
+      <td class="notes">No national autosomal study identified. Census: ~87% African-descent.</td>
+    </tr>
+    <tr class="missing">
+      <td class="rank">K10</td>
+      <td class="country">Dominica</td>
+      <td><span class="swatch s-p0">N/A</span></td>
+      <td><span class="rel r-none">None</span></td>
+      <td class="notes">No national autosomal study identified. Distinct Kalinago (Carib) reserve population.</td>
+    </tr>
+    <tr class="missing">
+      <td class="rank">K11</td>
+      <td class="country">Grenada</td>
+      <td><span class="swatch s-p0">N/A</span></td>
+      <td><span class="rel r-none">None</span></td>
+      <td class="notes">No national autosomal study identified.</td>
+    </tr>
+    <tr class="missing">
+      <td class="rank">K12</td>
+      <td class="country">Saint Kitts &amp; Nevis</td>
+      <td><span class="swatch s-p0">N/A</span></td>
+      <td><span class="rel r-none">None</span></td>
+      <td class="notes">No national autosomal study identified.</td>
+    </tr>
+    <tr class="missing">
+      <td class="rank">K13</td>
+      <td class="country">Saint Lucia</td>
+      <td><span class="swatch s-p0">N/A</span></td>
+      <td><span class="rel r-none">None</span></td>
+      <td class="notes">No national autosomal study identified.</td>
+    </tr>
+    <tr class="missing">
+      <td class="rank">K14</td>
+      <td class="country">St. Vincent &amp; Grenadines</td>
+      <td><span class="swatch s-p0">N/A</span></td>
+      <td><span class="rel r-none">None</span></td>
+      <td class="notes">Garifuna origin point. No national autosomal admixture study identified.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- SOUTH AMERICA -->
+
+<div class="region-band">South America · autosomal admixture</div>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="rank">#</th>
+      <th>Country</th>
+      <th>European %</th>
+      <th>Reliability</th>
+      <th>Source / Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="rank">S1</td>
+      <td class="country">Uruguay</td>
+      <td><span class="swatch s-p1">~75–88%</span></td>
+      <td><span class="rel r-medhi">Med-High</span></td>
+      <td class="notes">AJHB 2009 DNA study: primarily European; NA 1–20%, Afr 7–15% regionally. Whole-genome 2021 (Sans et al.) confirms heavy European.</td>
+    </tr>
+    <tr>
+      <td class="rank">S2</td>
+      <td class="country">Argentina</td>
+      <td><span class="swatch s-p1">~65–80%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">Avena 2012 (n=441, 99 AIMs): 65% (CI 63–68). Corach 2010: 78.5% autosomal, 94.1% Y. Seldin: 78–80%. BA province 76–80%, NWA 33%.</td>
+    </tr>
+    <tr>
+      <td class="rank">S3</td>
+      <td class="country">Brazil</td>
+      <td><span class="swatch s-p2">~62–66%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">2015 meta of 25 studies / 38 pops: 62% Eu, 21% Afr, 17% NA. UnB 2008: 65.9%. Regional: South 77%, Northeast 60.6%.</td>
+    </tr>
+    <tr>
+      <td class="rank">S4</td>
+      <td class="country">Venezuela</td>
+      <td><span class="swatch s-p2">~55–61%</span></td>
+      <td><span class="rel r-med">Medium</span></td>
+      <td class="notes">Genomic study: ~60.6% European gene pool. Fewer recent large-N studies than neighbors.</td>
+    </tr>
+    <tr>
+      <td class="rank">S5</td>
+      <td class="country">Colombia</td>
+      <td><span class="swatch s-p2">~60–67%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">CANDELA n=1,659: 60% Eu / 29% Am / 11% Afr. Wide regional spread 20–80% (Chocó Afro-dominant vs Antioquia Eu-dominant).</td>
+    </tr>
+    <tr>
+      <td class="rank">S6</td>
+      <td class="country">Chile</td>
+      <td><span class="swatch s-p3">~49–57%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">CANDELA n=1,561: 49%. Homburger 2015: 57.2% Eu / 38.7% Am. Central zone 81%, Northwest 55%.</td>
+    </tr>
+    <tr>
+      <td class="rank">S7</td>
+      <td class="country">Paraguay</td>
+      <td><span class="swatch s-p4">~25–40%</span></td>
+      <td><span class="rel r-low">Low</span></td>
+      <td class="notes">Eastern Paraguay n=548 AIM-InDels: 87% Native maternal mtDNA, 92% European paternal Y. Direct autosomal national estimates sparse.</td>
+    </tr>
+    <tr>
+      <td class="rank">S8</td>
+      <td class="country">Ecuador</td>
+      <td><span class="swatch s-p4">~25–37%</span></td>
+      <td><span class="rel r-med">Medium</span></td>
+      <td class="notes">AIM-InDel n=240: Native up to 51%, Eu up to 33%, Afr up to 13%. Mestizos predominantly Native (71% Kichwa per Poulsen 2011).</td>
+    </tr>
+    <tr>
+      <td class="rank">S9</td>
+      <td class="country">Peru</td>
+      <td><span class="swatch s-p4">~25–30%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">CANDELA n=906: 29%. 2020 study: 29.6% Eu / 63.7% Am / 4.8% Afr / 2.9% Asian. Replicated across multiple labs.</td>
+    </tr>
+    <tr>
+      <td class="rank">S10</td>
+      <td class="country">Bolivia</td>
+      <td><span class="swatch s-p5">~12–21%</span></td>
+      <td><span class="rel r-high">High</span></td>
+      <td class="notes">Taboada-Echalar 2013: La Paz 13%, Chuquisaca 21%. Watkins ~12% (range 0–48% indiv). Galanter range 0.5–12% in some sub-pops.</td>
+    </tr>
+    <tr>
+      <td class="rank">S11</td>
+      <td class="country">Guyana</td>
+      <td><span class="swatch s-p5">~10–20%</span></td>
+      <td><span class="rel r-low">Low</span></td>
+      <td class="notes">Indo-Guyanese ~40%, Afro-Guyanese ~30%, Amerindian ~10%, mixed. Most non-European DNA is South Asian, not Native or African. Few dedicated studies.</td>
+    </tr>
+    <tr class="missing">
+      <td class="rank">S12</td>
+      <td class="country">Suriname</td>
+      <td><span class="swatch s-p0">N/A</span></td>
+      <td><span class="rel r-none">None</span></td>
+      <td class="notes">Highly heterogeneous (Hindustani, Maroon, Javanese, Creole, Amerindian). No comprehensive national autosomal admixture study identified.</td>
+    </tr>
+    <tr class="missing">
+      <td class="rank">S13</td>
+      <td class="country">French Guiana</td>
+      <td><span class="swatch s-p0">N/A</span></td>
+      <td><span class="rel r-none">None</span></td>
+      <td class="notes">French overseas territory. Maroon + Amerindian + Creole + Hmong + metropolitan French. No published comprehensive admixture estimate.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caveats">
+  <h3>Methodological caveats</h3>
+  <ul>
+    <li>Within-country regional variance often exceeds between-country differences (Argentina BA 80% vs NWA 33%; Brazil South 77% vs Northeast 60%; Cuba Mayabeque 84% vs Santiago 51%).</li>
+    <li>Sample bias is substantial: urban / blood-donor / university samples typically overestimate European share vs. rural and indigenous-region populations.</li>
+    <li>"European" panels sometimes fold in MENA / Middle Eastern / North African signal depending on reference set.</li>
+    <li>USA &amp; Canada figures are demographic (self-identified ethnicity, census-weighted) — not directly comparable to admixture studies that measure per-individual genome fractions in admixed populations.</li>
+    <li>Reliability tier reflects: number of independent peer-reviewed autosomal studies, sample size, replication across labs/methods, and convergence of estimates.</li>
+    <li>Most-replicated dataset families: CANDELA consortium (BRA, CHL, COL, MEX, PER), 23andMe Bryc et al. 2014/2015, INMEGEN (MEX), Moreno-Estrada Caribbean 2013, Corach (ARG).</li>
+  </ul>
+</div>
+
+<section class="refs">
+  <h2>References &amp; <em>sources</em></h2>
+  <div class="refs-sub">Peer-reviewed autosomal admixture studies, reviews, and consortium datasets cited in the table.</div>
+
+  <ol>
+    <li>
+      <span class="tag">ARG</span><span class="authors">Avena S, Via M, Ziv E, et al. (2012).</span>
+      <span class="reftitle">Heterogeneity in Genetic Admixture across Different Regions of Argentina.</span>
+      <span class="venue">PLoS One 7(4):e34695.</span>
+      <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0034695" target="_blank" rel="noopener">journals.plos.org/plosone/article?id=10.1371/journal.pone.0034695</a>
+    </li>
+
+```
+<li>
+  <span class="tag">ARG</span><span class="authors">Corach D, Lao O, Bobillo C, et al. (2010).</span>
+  <span class="reftitle">Inferring Continental Ancestry of Argentineans from Autosomal, Y-Chromosomal and Mitochondrial DNA.</span>
+  <span class="venue">Annals of Human Genetics 74(1):65–76.</span>
+  <a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1469-1809.2009.00556.x" target="_blank" rel="noopener">onlinelibrary.wiley.com/doi/10.1111/j.1469-1809.2009.00556.x</a>
+</li>
+
+<li>
+  <span class="tag">ARG</span><span class="authors">Seldin MF, Tian C, Shigeta R, et al. (2007).</span>
+  <span class="reftitle">Argentine Population Genetic Structure: Large Variance in Amerindian Contribution.</span>
+  <span class="venue">American Journal of Physical Anthropology 132(3):455–462.</span>
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3142769/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC3142769/</a>
+</li>
+
+<li>
+  <span class="tag">URY</span><span class="authors">Sans M, Mones P, Figueiro G, et al. (2021).</span>
+  <span class="reftitle">Indigenous Ancestry and Admixture in the Uruguayan Population.</span>
+  <span class="venue">Frontiers in Genetics 12.</span>
+  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8495321/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/pmc/articles/PMC8495321/</a>
+</li>
+
+<li>
+  <span class="tag">BRA</span><span class="authors">Pena SDJ, Di Pietro G, Fuchshuber-Moraes M, et al. (2011).</span>
+  <span class="reftitle">The Genomic Ancestry of Individuals from Different Geographical Regions of Brazil Is More Uniform Than Expected.</span>
+  <span class="venue">PLoS One 6(2):e17063.</span>
+  <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0017063" target="_blank" rel="noopener">journals.plos.org/plosone/article?id=10.1371/journal.pone.0017063</a>
+</li>
+
+<li>
+  <span class="tag">BRA</span><span class="authors">Kehdy FSG, Gouveia MH, Machado M, et al. (2015).</span>
+  <span class="reftitle">Origin and dynamics of admixture in Brazilians and its effect on the pattern of deleterious mutations.</span>
+  <span class="venue">PNAS 112(28):8696–8701.</span>
+  <a href="https://www.pnas.org/doi/10.1073/pnas.1504447112" target="_blank" rel="noopener">pnas.org/doi/10.1073/pnas.1504447112</a>
+</li>
+
+<li>
+  <span class="tag">MULTI</span><span class="authors">Ruiz-Linares A, Adhikari K, Acuña-Alonzo V, et al. (2014).</span>
+  <span class="reftitle">Admixture in Latin America: Geographic Structure, Phenotypic Diversity and Self-Perception of Ancestry Based on 7,342 Individuals (CANDELA).</span>
+  <span class="venue">PLoS Genetics 10(9):e1004572.</span>
+  <a href="https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1004572" target="_blank" rel="noopener">journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1004572</a>
+</li>
+
+<li>
+  <span class="tag">MULTI</span><span class="authors">Wang S, Ray N, Rojas W, et al. (2008).</span>
+  <span class="reftitle">Geographic Patterns of Genome Admixture in Latin American Mestizos.</span>
+  <span class="venue">PLoS Genetics 4(3):e1000037.</span>
+  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2265669/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/pmc/articles/PMC2265669/</a>
+</li>
+
+<li>
+  <span class="tag">CUB</span><span class="authors">Marcheco-Teruel B, Parra EJ, Fuentes-Smith E, et al. (2014).</span>
+  <span class="reftitle">Cuba: Exploring the History of Admixture and the Genetic Basis of Pigmentation Using Autosomal and Uniparental Markers.</span>
+  <span class="venue">PLoS Genetics 10(7):e1004488.</span>
+  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4109857/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/pmc/articles/PMC4109857/</a>
+</li>
+
+<li>
+  <span class="tag">CUB</span><span class="authors">Fortes-Lima C, Bybjerg-Grauholm J, Marin-Padrón LC, et al. (2018).</span>
+  <span class="reftitle">Exploring Cuba's population structure and demographic history using genome-wide data.</span>
+  <span class="venue">Scientific Reports 8:11422.</span>
+  <a href="https://www.nature.com/articles/s41598-018-29851-3" target="_blank" rel="noopener">nature.com/articles/s41598-018-29851-3</a>
+</li>
+
+<li>
+  <span class="tag">CARIB</span><span class="authors">Moreno-Estrada A, Gravel S, Zakharia F, et al. (2013).</span>
+  <span class="reftitle">Reconstructing the Population Genetic History of the Caribbean.</span>
+  <span class="venue">PLoS Genetics 9(11):e1003925.</span>
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3828151/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC3828151/</a>
+</li>
+
+<li>
+  <span class="tag">USA</span><span class="authors">Bryc K, Durand EY, Macpherson JM, Reich D, Mountain JL (2015).</span>
+  <span class="reftitle">The Genetic Ancestry of African Americans, Latinos, and European Americans across the United States.</span>
+  <span class="venue">American Journal of Human Genetics 96(1):37–53.</span>
+  <a href="https://www.cell.com/fulltext/S0002-9297(14)00476-5" target="_blank" rel="noopener">cell.com/fulltext/S0002-9297(14)00476-5</a>
+</li>
+
+<li>
+  <span class="tag">MEX</span><span class="authors">Silva-Zolezzi I, Hidalgo-Miranda A, Estrada-Gil J, et al. (2009).</span>
+  <span class="reftitle">Analysis of genomic diversity in Mexican Mestizo populations to develop genomic medicine in Mexico (INMEGEN).</span>
+  <span class="venue">PNAS 106(21):8611–8616.</span>
+  <a href="https://www.pnas.org/doi/10.1073/pnas.0903045106" target="_blank" rel="noopener">pnas.org/doi/10.1073/pnas.0903045106</a>
+</li>
+
+<li>
+  <span class="tag">MEX</span><span class="authors">Martínez-Cortés G, Salazar-Flores J, Fernández-Rodríguez LG, et al. (2012).</span>
+  <span class="reftitle">Admixture and population structure in Mexican-Mestizos based on paternal lineages.</span>
+  <span class="venue">Journal of Human Genetics 57:568–574.</span>
+  <a href="https://www.nature.com/articles/jhg201267" target="_blank" rel="noopener">nature.com/articles/jhg201267</a>
+</li>
+
+<li>
+  <span class="tag">MEX</span><span class="authors">Rubi-Castellanos R, Martínez-Cortés G, Muñoz-Valle JF, et al. (2009).</span>
+  <span class="reftitle">Pre-Hispanic Mesoamerican demography approximates the present-day ancestry of Mestizos throughout the territory of Mexico.</span>
+  <span class="venue">American Journal of Physical Anthropology 139(3):284–294.</span>
+  <a href="https://onlinelibrary.wiley.com/doi/10.1002/ajpa.20980" target="_blank" rel="noopener">onlinelibrary.wiley.com/doi/10.1002/ajpa.20980</a>
+</li>
+
+<li>
+  <span class="tag">CHL</span><span class="authors">Homburger JR, Moreno-Estrada A, Gignoux CR, et al. (2015).</span>
+  <span class="reftitle">Genomic Insights into the Ancestry and Demographic History of South America.</span>
+  <span class="venue">PLoS Genetics 11(12):e1005602.</span>
+  <a href="https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1005602" target="_blank" rel="noopener">journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1005602</a>
+</li>
+
+<li>
+  <span class="tag">CHL</span><span class="authors">Eyheramendy S, Martinez FI, Manevy F, Vial C, Repetto GM (2015).</span>
+  <span class="reftitle">Genetic structure characterization of Chileans reflects historical immigration patterns.</span>
+  <span class="venue">Nature Communications 6:6472.</span>
+  <a href="https://www.nature.com/articles/ncomms7472" target="_blank" rel="noopener">nature.com/articles/ncomms7472</a>
+</li>
+
+<li>
+  <span class="tag">COL</span><span class="authors">Conley AB, Rishishwar L, Norris ET, et al. (2017).</span>
+  <span class="reftitle">A Comparative Analysis of Genetic Ancestry and Admixture in the Colombian Populations of Chocó and Medellín.</span>
+  <span class="venue">G3: Genes|Genomes|Genetics 7(10):3435–3447.</span>
+  <a href="https://academic.oup.com/g3journal/article/7/10/3435/6031586" target="_blank" rel="noopener">academic.oup.com/g3journal/article/7/10/3435</a>
+</li>
+
+<li>
+  <span class="tag">BOL</span><span class="authors">Taboada-Echalar P, Álvarez-Iglesias V, Heinz T, et al. (2013).</span>
+  <span class="reftitle">The genetic legacy of the pre-colonial period in contemporary Bolivians.</span>
+  <span class="venue">Forensic Science International: Genetics 7(6):613–620 / PLoS One 8(3):e58980.</span>
+  <a href="https://www.sciencedirect.com/science/article/abs/pii/S1872497313001336" target="_blank" rel="noopener">sciencedirect.com/science/article/abs/pii/S1872497313001336</a>
+</li>
+
+<li>
+  <span class="tag">BOL</span><span class="authors">Heinz T, Álvarez-Iglesias V, Pardo-Seco J, et al. (2013).</span>
+  <span class="reftitle">Ancestry analysis reveals a predominant Native American component with moderate European admixture in Bolivians.</span>
+  <span class="venue">Forensic Science International: Genetics 7(5):537–542.</span>
+  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3432609/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/pmc/articles/PMC3432609/</a>
+</li>
+
+<li>
+  <span class="tag">ECU</span><span class="authors">Zambrano AK, Gaviria A, Cobos-Navarrete S, et al. (2019).</span>
+  <span class="reftitle">The three-hybrid genetic composition of an Ecuadorian population using AIMs-InDels compared with autosomes, mitochondrial DNA and Y chromosome data.</span>
+  <span class="venue">Scientific Reports 9:9247.</span>
+  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6592923/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/pmc/articles/PMC6592923/</a>
+</li>
+
+<li>
+  <span class="tag">ECU</span><span class="authors">Nagar SD, Conley AB, Sharma S, et al. (2021).</span>
+  <span class="reftitle">Genetic ancestry and ethnic identity in Ecuador.</span>
+  <span class="venue">Human Genetics and Genomics Advances 2(4):100050.</span>
+  <a href="https://jordan.biosci.gatech.edu/pubs/Nagar-HGGAdv-2021.pdf" target="_blank" rel="noopener">jordan.biosci.gatech.edu/pubs/Nagar-HGGAdv-2021.pdf</a>
+</li>
+
+<li>
+  <span class="tag">PRY</span><span class="authors">Simão F, Ferreira AP, Carvalho EF, et al. (2021).</span>
+  <span class="reftitle">The Ancestry of Eastern Paraguay: A Typical South American Profile with a Unique Pattern of Admixture.</span>
+  <span class="venue">Genes 12(11):1788.</span>
+  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8625094/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/pmc/articles/PMC8625094/</a>
+</li>
+
+<li>
+  <span class="tag">USA</span><span class="authors">Norris ET, Wang L, Conley AB, et al. (2019).</span>
+  <span class="reftitle">Native American admixture recapitulates population-specific migration and settlement of the continental United States.</span>
+  <span class="venue">PLoS Genetics 15(9):e1008225.</span>
+  <a href="https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1008225" target="_blank" rel="noopener">journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1008225</a>
+</li>
+
+<li>
+  <span class="tag">REVIEW</span><span class="authors">Adhikari K, Mendoza-Revilla J, Sohail A, et al. (2017).</span>
+  <span class="reftitle">A GWAS in Latin Americans highlights the convergent evolution of lighter skin pigmentation in Eurasians.</span>
+  <span class="venue">Nature Communications 10:358 (and related CANDELA outputs).</span>
+  <a href="https://www.nature.com/articles/s41467-018-08147-0" target="_blank" rel="noopener">nature.com/articles/s41467-018-08147-0</a>
+</li>
+
+<li>
+  <span class="tag">REVIEW</span><span class="authors">Souza AM de, Resende SS, Sousa TN de, Brito CFA (2023).</span>
+  <span class="reftitle">A review of ancestrality and admixture in Latin America and the Caribbean focusing on Native American and African descendant populations.</span>
+  <span class="venue">Frontiers in Genetics 14:1091269.</span>
+  <a href="https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2023.1091269/full" target="_blank" rel="noopener">frontiersin.org/journals/genetics/articles/10.3389/fgene.2023.1091269/full</a>
+</li>
+
+<li>
+  <span class="tag">DATASET</span><span class="authors">23andMe Research Team / Bryc et al. (2014, 2015).</span>
+  <span class="reftitle">Genetic portrait of the United States — ancestry composition of self-reported African Americans, Latinos and European Americans (n &gt; 160,000).</span>
+  <span class="venue">23andMe Blog &amp; AJHG companion publication.</span>
+  <a href="https://blog.23andme.com/articles/dna-usa-2" target="_blank" rel="noopener">blog.23andme.com/articles/dna-usa-2</a>
+</li>
+
+<li>
+  <span class="tag">HTI</span><span class="authors">Simms TM, Wright MR, Hernandez M, et al. (2012); review summaries (2025).</span>
+  <span class="reftitle">Y-chromosomal diversity and admixture in Haiti; reviews of Haitian autosomal ancestry profiles.</span>
+  <span class="venue">American Journal of Physical Anthropology; ScienceInsights review.</span>
+  <a href="https://scienceinsights.org/genetic-ancestry-and-diversity-in-haitian-populations/" target="_blank" rel="noopener">scienceinsights.org/genetic-ancestry-and-diversity-in-haitian-populations/</a>
+</li>
+
+<li>
+  <span class="tag">CRI/NIC</span><span class="authors">Melton PE, Briceño I, Gómez A, et al. (2013) and follow-ups.</span>
+  <span class="reftitle">Genetic substructure and admixture in Central American populations (Costa Rica, Nicaragua, Panama).</span>
+  <span class="venue">Various — see Wang et al. 2008 (PLoS Genet) and Frontiers 2023 review for compiled estimates.</span>
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9893294/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC9893294/</a>
+</li>
+
+<li>
+  <span class="tag">JAM</span><span class="authors">Deason ML, Salas A, Newman SP, et al. (2012).</span>
+  <span class="reftitle">Interdisciplinary approach to the demography of Jamaica.</span>
+  <span class="venue">BMC Evolutionary Biology 12:24.</span>
+  <a href="https://bmcecolevol.biomedcentral.com/articles/10.1186/1471-2148-12-24" target="_blank" rel="noopener">bmcecolevol.biomedcentral.com/articles/10.1186/1471-2148-12-24</a>
+</li>
+```
+
+  </ol>
+</section>
+
+<footer>Compiled May 2026 · Autosomal SNP / AIM / WGS sources where available · Estimates revise as new studies publish</footer>
+
+</body>
+</html>
